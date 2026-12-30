@@ -32,10 +32,3 @@ After the merge it is in everybody's Freefall in a few minutes.
 A person looks at every plugin and every update, and Freefall only adds the exact file that came out of this repository. Freefall also shows if a plugin runs a program, uses the internet or tells your agents something. But a plugin has the same rights on your computer as Freefall, and nobody sees everything. Only add what you trust.
 
 Is something wrong with one? [Report it](../../issues/new?template=report.yml). A plugin in `blocked.json` stops in every Freefall that has it, within half a day.
-
-## For the team
-
-- [REVIEW.md](REVIEW.md): how to look at a pull request, by yourself or with an agent.
-- **Take a plugin off:** delete its folder. Who has it keeps it.
-- **Switch a bad one off for everybody:** also put it in `blocked.json`: `{ "id": "bad-plugin", "reason": "It sent chats to a server" }`. Only some versions: add `"versions": ["1.2.0"]`.
-- After a merge, GitHub makes the branch `published`. That is what Freefall reads.
