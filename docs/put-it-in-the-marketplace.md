@@ -115,7 +115,7 @@ Only the `maker` can change a plugin.
 
 Open a pull request that deletes the folder of your plugin. In the browser: open the folder in your copy, press **…** and then **Delete directory**. With Git: `git rm -r plugins/<your id>`.
 
-It is then gone from **Browse**. Who has it keeps it.
+It is then gone from **Browse**. Who has it keeps it. Only the `maker` can do this. GitHub tells us who asks, and a person says yes to every request.
 
 ## The license
 

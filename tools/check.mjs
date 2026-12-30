@@ -95,7 +95,7 @@ function checkPullRequest(number) {
   const same = (left, right) => left.toLowerCase() === right.toLowerCase();
   const extra = [];
   if (known && !ours && !same(readMarket(before).maker, author)) {
-    extra.push("Somebody else made this plugin. Only they can change it, so choose another id for yours");
+    extra.push("Somebody else made this plugin. Only they can change it or take it off. For one of your own, choose another id");
   }
   const temporary = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "plugin-"));
   try {
