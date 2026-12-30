@@ -23,7 +23,7 @@ After the merge it is in everybody's Freefall in a few minutes.
 - It does what the description says, and nothing in secret.
 - The code is as you wrote it: not made small or hidden by a tool. At most 200 files and 5 MB.
 - It works on Windows, Mac and Linux.
-- No keys, passwords or private things in it. Freefall asks the user for a key with a `secret` setting.
+- No keys, passwords or private things in it.
 - Your own work, or work you may share. By adding it you share it under the [MIT license](LICENSE), unless its folder has its own `LICENSE`.
 - Nothing that harms, cheats or tracks people.
 
