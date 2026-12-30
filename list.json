@@ -1,0 +1,60 @@
+{
+ "format": 1,
+ "plugins": [
+  {
+   "id": "focus-timer",
+   "name": "Focus timer",
+   "description": "Work for 25 minutes, then take a break. It counts beside your chats.",
+   "version": "1.0.0",
+   "maker": "getfreefall",
+   "updated": "2026-12-30",
+   "file": "focus-timer-1.0.0.zip",
+   "bytes": 2290,
+   "sha256": "74bd132dd7099482fbe36dbfc512b0fc57c0fd0393c5674e094bb2ad55ffc60c",
+   "picture": "focus-timer-1.0.0.png",
+   "can": {
+    "program": false,
+    "agents": false,
+    "internet": false,
+    "addresses": []
+   }
+  },
+  {
+   "id": "notes",
+   "name": "Notes",
+   "description": "A notepad beside the chat, one for each thread. Also the example to copy from.",
+   "version": "1.0.0",
+   "maker": "getfreefall",
+   "updated": "2026-12-30",
+   "file": "notes-1.0.0.zip",
+   "bytes": 1465,
+   "sha256": "eb67dcbc6e9c82bbfe546ee76b5d7120ea761268295f4ceaf239df337fc32a5f",
+   "picture": "notes-1.0.0.png",
+   "can": {
+    "program": false,
+    "agents": true,
+    "internet": false,
+    "addresses": []
+   }
+  },
+  {
+   "id": "palette",
+   "name": "Palette",
+   "description": "Colors in a chat become swatches you can see. Click one to copy it, or use the whole palette in your next message.",
+   "version": "1.0.0",
+   "maker": "getfreefall",
+   "updated": "2026-12-30",
+   "file": "palette-1.0.0.zip",
+   "bytes": 1913,
+   "sha256": "02c7fae644e368e0e7294b9f24b18ff10693155e246777ac1cf733e20ee00330",
+   "picture": "palette-1.0.0.png",
+   "can": {
+    "program": false,
+    "agents": true,
+    "internet": false,
+    "addresses": []
+   }
+  }
+ ],
+ "blocked": []
+}
