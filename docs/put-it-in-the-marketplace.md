@@ -8,7 +8,7 @@ You need Freefall 1.3.0 or newer.
 
 1. Open **Settings > Plugins > Browse** and press **Put yours in**, or drag the folder or `.zip` of your plugin there.
 2. Give it a picture and say in one sentence what it does. An agent can make both: press **Let an agent make them**.
-3. Sign in with GitHub, the first time only. Your name there is shown as the maker.
+3. Sign in with GitHub. Freefall does not save that, so it asks again after you closed it. Your name there is shown as the maker.
 4. Press **Send**.
 
 Freefall looks first whether something has to be fixed, and shows what. Then a person looks at your plugin. Under **Browse** you see how far it is. For a new version you do the same again.
