@@ -3,7 +3,7 @@
   "name": "Notes",
   "description": "A notepad beside every chat. It saves by itself, and one click puts your note in the message.",
   "agents": "A notepad beside each chat, only for the user. You cannot read or change it. When you need something from it, ask the user to press \"Put in the chat\" there.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "main": "main.js",
   "style": "style.css",
   "settings": [
