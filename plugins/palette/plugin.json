@@ -1,0 +1,10 @@
+{
+  "id": "palette",
+  "name": "Palette",
+  "description": "Colors in a chat become swatches you can see. Click one to copy it, or use the whole palette in your next message.",
+  "agents": "When you suggest or list two or more colors, write a code block with the language `palette`, one color on each line with its name after it, such as `#1b1536 Night`. The user sees swatches and can copy each color.",
+  "version": "1.0.0",
+  "main": "main.js",
+  "style": "style.css",
+  "shows": { "chatBlocks": ["palette"] }
+}

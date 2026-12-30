@@ -1,0 +1,40 @@
+name: Put it in Freefall
+# After a merge: makes the list, the zips and the pictures, and puts them on the branch "published".
+# That branch is what Freefall reads.
+on:
+  push:
+    branches: [main]
+    paths: ["plugins/**", "blocked.json", "tools/**", ".github/workflows/build.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build
+jobs:
+  build:
+    name: List, zips and pictures
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Take the last one
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q origin published; then git worktree add out FETCH_HEAD --detach
+          else git worktree add out --orphan -b published; fi
+      - run: node tools/build.mjs out
+      - name: Publish
+        working-directory: out
+        run: |
+          echo "Made by GitHub from the branch main after every merge. Do not change it by hand." > README.md
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing new"; exit; fi
+          git commit -qm "From ${GITHUB_SHA::7}"
+          git push origin HEAD:refs/heads/published

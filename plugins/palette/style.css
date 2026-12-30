@@ -1,0 +1,7 @@
+.palette { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); overflow: hidden; border-radius: 12px; }
+.palette-swatch { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 2px; min-height: 112px; padding: 12px; cursor: pointer; text-align: left; transition: transform 0.18s ease; }
+.palette-swatch:hover { transform: scale(1.03); }
+.palette-swatch strong { font-size: 13px; font-weight: 600; }
+.palette-swatch span { font-size: 11px; opacity: 0.8; font-variant-numeric: tabular-nums; }
+.palette-use { margin-top: 10px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .palette-swatch { transition: none; } }

@@ -1,0 +1,7 @@
+.focus-timer { display: grid; gap: 28px; justify-items: center; padding: 48px 16px; }
+.focus-timer-ring { position: relative; display: grid; place-content: center; justify-items: center; width: 220px; height: 220px; }
+.focus-timer-ring i { position: absolute; inset: 0; margin: auto; width: 5px; height: 5px; background: var(--border); transform: rotate(var(--at)) translateY(-104px); transition: background 0.4s ease; }
+.focus-timer-ring i[data-on="true"] { background: var(--primary); }
+.focus-timer-ring strong { font-size: 44px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.focus-timer-ring span { color: var(--muted-foreground); font-size: 13px; }
+.focus-timer button { min-width: 120px; padding: 9px 18px; border-radius: 10px; background: var(--primary); color: var(--primary-foreground); font-size: 14px; font-weight: 500; cursor: pointer; }

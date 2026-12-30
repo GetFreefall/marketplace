@@ -1,0 +1,12 @@
+{
+  "id": "notes",
+  "name": "Notes",
+  "description": "A notepad beside the chat, one for each thread. Also the example to copy from.",
+  "agents": "A notepad only the user writes in. You cannot read or change it, so ask them to paste a note you need.",
+  "version": "1.0.0",
+  "main": "main.js",
+  "style": "style.css",
+  "settings": [
+    { "key": "size", "label": "Letter size", "type": "number", "default": 14, "min": 10, "max": 28 }
+  ]
+}

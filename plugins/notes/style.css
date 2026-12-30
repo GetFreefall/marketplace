@@ -1,0 +1,19 @@
+.notes-area {
+  flex: 1;
+  width: 100%;
+  resize: none;
+  border: 0;
+  outline: none;
+  padding: 1rem;
+  background: transparent;
+  color: inherit;
+  line-height: 1.5;
+}
+.notes-send {
+  margin: 0.5rem 1rem 1rem auto;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.8rem;
+}

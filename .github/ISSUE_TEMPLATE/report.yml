@@ -1,0 +1,11 @@
+name: Report a plugin
+description: A plugin does something bad, or something it does not tell.
+title: "Report: "
+labels: [report]
+body:
+  - type: input
+    attributes: { label: Which plugin?, placeholder: focus-timer }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: What does it do?, description: What you saw, and where in the code if you know. }
+    validations: { required: true }

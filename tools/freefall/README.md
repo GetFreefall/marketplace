@@ -1,0 +1,1 @@
+Copied from the app (`app/apps/desktop/resources/freefall` in [getfreefall/freefall](https://github.com/getfreefall/freefall)), so a plugin is read here exactly as Freefall reads it. Change them there.
