@@ -54,6 +54,24 @@
     "internet": false,
     "addresses": []
    }
+  },
+  {
+   "id": "todo",
+   "name": "To-do",
+   "description": "A to-do list on a small sheet of glass over your chats, and still there tomorrow. Type a task or let the agent write the list, drag to sort, and send a task to the chat with one click.",
+   "version": "1.1.0",
+   "maker": "Cwackz",
+   "updated": "2026-12-30",
+   "file": "todo-1.1.0.zip",
+   "bytes": 24864,
+   "sha256": "ab4f9136aa09c0221030a1833c9fdaabba652d33697e1b572d61602e29525b18",
+   "picture": "todo-1.1.0.png",
+   "can": {
+    "program": false,
+    "agents": true,
+    "internet": false,
+    "addresses": []
+   }
   }
  ],
  "blocked": []
