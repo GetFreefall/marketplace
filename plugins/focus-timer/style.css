@@ -1,7 +1,82 @@
-.focus-timer { display: grid; gap: 28px; justify-items: center; padding: 48px 16px; }
-.focus-timer-ring { position: relative; display: grid; place-content: center; justify-items: center; width: 220px; height: 220px; }
-.focus-timer-ring i { position: absolute; inset: 0; margin: auto; width: 5px; height: 5px; background: var(--border); transform: rotate(var(--at)) translateY(-104px); transition: background 0.4s ease; }
-.focus-timer-ring i[data-on="true"] { background: var(--primary); }
-.focus-timer-ring strong { font-size: 44px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
-.focus-timer-ring span { color: var(--muted-foreground); font-size: 13px; }
-.focus-timer button { min-width: 120px; padding: 9px 18px; border-radius: 10px; background: var(--primary); color: var(--primary-foreground); font-size: 14px; font-weight: 500; cursor: pointer; }
+/* Only the app's own colors, so it fits every theme. Every name starts with the plugin's id. */
+.focus-timer {
+  --lit: var(--primary);
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  margin: auto;
+  padding: 24px 16px;
+}
+.focus-timer[data-kind="rest"] {
+  --lit: var(--success);
+}
+
+.focus-timer-ring {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: 220px;
+  height: 220px;
+}
+.focus-timer-ring i {
+  position: absolute;
+  inset: 0;
+  width: 5px;
+  height: 5px;
+  margin: auto;
+  background: color-mix(in srgb, var(--muted-foreground) 30%, transparent);
+  transform: rotate(var(--at)) translateY(-104px);
+  transition: background 0.4s ease;
+}
+.focus-timer-ring i[data-on] {
+  background: var(--lit);
+}
+.focus-timer-ring strong {
+  font-size: 44px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.focus-timer-ring span {
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+
+.focus-timer button {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.focus-timer .focus-timer-main {
+  min-width: 140px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 500;
+}
+.focus-timer-more {
+  display: flex;
+  gap: 4px;
+  margin-top: -12px;
+  color: var(--muted-foreground);
+}
+.focus-timer-more button:hover {
+  background: var(--accent);
+  color: var(--foreground);
+}
+.focus-timer button:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+.focus-timer-more button:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .focus-timer-ring i {
+    transition: none;
+  }
+}

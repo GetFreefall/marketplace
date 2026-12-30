@@ -1,12 +1,22 @@
 {
   "id": "notes",
   "name": "Notes",
-  "description": "A notepad beside the chat, one for each thread. Also the example to copy from.",
-  "agents": "A notepad only the user writes in. You cannot read or change it, so ask them to paste a note you need.",
-  "version": "1.0.0",
+  "description": "A notepad beside every chat. It saves by itself, and one click puts your note in the message.",
+  "agents": "A notepad beside each chat, only for the user. You cannot read or change it. When you need something from it, ask the user to press \"Put in the chat\" there.",
+  "version": "1.1.0",
   "main": "main.js",
   "style": "style.css",
   "settings": [
     { "key": "size", "label": "Letter size", "type": "number", "default": 14, "min": 10, "max": 28 }
-  ]
+  ],
+  "shows": {
+    "panels": [
+      {
+        "id": "notes",
+        "title": "Notes",
+        "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 3h10l4 4v14H5z'/><path d='M9 11h6M9 15h6'/></svg>"
+      }
+    ],
+    "commands": [{ "id": "open", "title": "Open the notes of this chat", "search": ["notepad", "write"] }]
+  }
 }

@@ -1,10 +1,11 @@
 {
   "id": "focus-timer",
   "name": "Focus timer",
-  "description": "Work for 25 minutes, then take a break. It counts beside your chats.",
-  "version": "1.0.0",
+  "description": "Work for 25 minutes, then take a break. It counts beside your chats and says when it is time.",
+  "version": "1.1.0",
   "main": "main.js",
   "style": "style.css",
+  "startup": true,
   "settings": [
     { "key": "work", "label": "Minutes of work", "type": "number", "default": 25, "min": 1, "max": 120 },
     { "key": "rest", "label": "Minutes of break", "type": "number", "default": 5, "min": 1, "max": 60 }
@@ -16,6 +17,9 @@
         "title": "Focus timer",
         "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='13' r='8'/><path d='M12 9v4l2 2M9 2h6'/></svg>"
       }
+    ],
+    "commands": [
+      { "id": "press", "title": "Start or pause the focus timer", "search": ["pomodoro", "break", "clock"] }
     ]
   }
 }

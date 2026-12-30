@@ -1,19 +1,69 @@
+/* Only the app's own colors, so it fits every theme. Every name starts with the plugin's id. */
 .notes-area {
   flex: 1;
   width: 100%;
-  resize: none;
+  min-height: 0;
+  padding: 16px;
   border: 0;
   outline: none;
-  padding: 1rem;
+  resize: none;
   background: transparent;
   color: inherit;
-  line-height: 1.5;
+  font-size: var(--notes-size);
+  line-height: 1.55;
+  unicode-bidi: plaintext; /* Every line in its own direction, also Arabic and Hebrew. */
+}
+.notes-area::placeholder {
+  color: var(--muted-foreground);
+  opacity: 1;
+}
+/* A quiet line at the side says that you are typing here. A phone shows its keyboard for that. */
+@media (pointer: fine) {
+  .notes-area:focus-visible {
+    box-shadow: inset 2px 0 var(--primary);
+  }
+}
+
+.notes-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 8px 8px 16px;
+}
+.notes-state {
+  min-width: 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  overflow-wrap: anywhere;
 }
 .notes-send {
-  margin: 0.5rem 1rem 1rem auto;
-  padding: 0.35rem 0.75rem;
-  border-radius: 0.5rem;
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
   background: var(--primary);
   color: var(--primary-foreground);
-  font-size: 0.8rem;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.notes-send:disabled {
+  background: var(--muted);
+  color: var(--muted-foreground);
+  cursor: default;
+}
+.notes-send:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+/* An iPhone zooms in on a field with letters under 16 pixels. */
+@media (pointer: coarse) {
+  .notes-area {
+    font-size: max(16px, var(--notes-size));
+  }
+  .notes-send {
+    min-height: 44px;
+  }
 }

@@ -4,19 +4,21 @@ Plugins for [Freefall](https://github.com/getfreefall/freefall), made by everybo
 
 **To get one:** open Freefall, then **Settings > Plugins > Browse**. Press **Add**, then **Switch on**.
 
-## Share your plugin
+| [Focus timer](plugins/focus-timer) | [Notes](plugins/notes) | [Palette](plugins/palette) |
+| --- | --- | --- |
+| ![A timer with 17:44 left](plugins/focus-timer/picture.png) | ![A notepad with a short list](plugins/notes/picture.png) | ![Six colors with their names](plugins/palette/picture.png) |
+| Work, then a break | A notepad beside every chat | Colors in a chat you can see and copy |
 
-1. Make it in Freefall: **Settings > Plugins > Add plugin > Make one with an agent**, and use it for a while.
-2. Fork this repository and put your plugin's folder in `plugins/<its id>/`.
-3. Add two files to it:
-   - `market.json`: `{ "maker": "<your name on GitHub>", "picture": "picture.png" }`
-   - `picture.png`: what it looks like, 16:9 and at most 1 MB. Show no private chats.
-4. Look at it yourself: `node tools/check.mjs plugins/<its id>`
-5. Open a pull request. A check answers in about a minute, and then a person looks at it.
+## Make your own
 
-After the merge it is in everybody's Freefall in a few minutes.
+A plugin can add a tab, a page, something in the chat, a command or a new look. You can write one, or tell an agent what you want.
 
-**A new version:** the same way, with a higher `version` in `plugin.json`. Freefall then shows an **Update** button. Only you can change your plugin.
+1. [Make your first plugin](docs/first-plugin.md): ten minutes, with an agent or by hand
+2. [What a plugin can do](docs/what-a-plugin-can-do.md): every part, with code that works
+3. [What makes a good one](docs/a-good-plugin.md)
+4. [Put it in the marketplace](docs/put-it-in-the-marketplace.md): also for who never made a pull request
+
+The three above are there to read and to copy from.
 
 ## Rules
 
