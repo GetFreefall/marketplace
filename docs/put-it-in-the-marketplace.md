@@ -1,8 +1,23 @@
 # Put it in the marketplace
 
-For when your plugin works and you have used it for a while. You need a free account on [GitHub](https://github.com/signup). You do not have to know Git.
+For when your plugin works and you have used it for a while. You need a free account on [GitHub](https://github.com/signup). You do not have to know how GitHub works: Freefall does it for you.
 
-What happens: you make your own copy of this repository (a *fork*), put your plugin in it, and ask us to take it over (a *pull request*). A check answers in about a minute. Then a person looks at it.
+## From Freefall
+
+You need Freefall 1.3.0 or newer.
+
+1. Open **Settings > Plugins > Browse** and press **Put yours in**, or drag the folder or `.zip` of your plugin there.
+2. Give it a picture and say in one sentence what it does. An agent can make both: press **Let an agent make them**.
+3. Sign in with GitHub, the first time only. Your name there is shown as the maker.
+4. Press **Send**.
+
+Freefall looks first whether something has to be fixed, and shows what. Then a person looks at your plugin. Under **Browse** you see how far it is. For a new version you do the same again.
+
+Look through the [rules](../README.md#rules) and [What makes a good plugin](a-good-plugin.md) before you send it.
+
+## By hand
+
+The rest of this page is for who would rather do it on GitHub. What happens: you make your own copy of this repository (a *fork*), put your plugin in it, and ask us to take it over (a *pull request*). A check answers in about a minute. Then a person looks at it.
 
 - [Get your plugin ready](#get-your-plugin-ready)
 - [In the browser](#in-the-browser)

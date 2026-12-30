@@ -16,7 +16,7 @@ const KEY_TEXT =
   /-----BEGIN [A-Z ]*PRIVATE KEY-----|\b(?:sk-[\w-]{20,}|sk_[0-9a-zA-Z]{24,}|gh[pousr]_\w{30,}|github_pat_\w{30,}|AKIA[0-9A-Z]{16}|AIza[\w-]{30,}|xox[abprs]-[\w-]{10,})/;
 
 /** Every file that goes along. Links, packages and names with a dot in front stay here. */
-function filesOf(folder) {
+export function filesOf(folder) {
   const files = [];
   const leftOut = [];
   const walk = (directory) => {

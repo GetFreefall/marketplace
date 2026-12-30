@@ -16,7 +16,7 @@ A plugin can add a tab, a page, something in the chat, a command or a new look. 
 1. [Make your first plugin](docs/first-plugin.md): ten minutes, with an agent or by hand
 2. [What a plugin can do](docs/what-a-plugin-can-do.md): every part, with code that works
 3. [What makes a good one](docs/a-good-plugin.md)
-4. [Put it in the marketplace](docs/put-it-in-the-marketplace.md): also for who never made a pull request
+4. [Put it in the marketplace](docs/put-it-in-the-marketplace.md): one button in Freefall
 
 The three above are there to read and to copy from.
 

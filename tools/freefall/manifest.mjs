@@ -153,6 +153,8 @@ export function readManifest(folder) {
     agents: forAgents(raw.agents),
     version: text(raw.version),
     beta: raw.beta === true,
+    /** Never for the marketplace. */
+    private: raw.private === true,
     startup: raw.startup === true,
     shows: readShows(raw.shows),
     main: main === "" ? null : inside(main, "main"),
