@@ -1,0 +1,746 @@
+/* ---- Shared by the list and the checklist in a chat */
+
+.todo-root,
+.todo-line,
+.todo-card,
+.todo-away {
+  --todo-soft: color-mix(in srgb, var(--foreground) 9%, transparent);
+  --todo-hair: color-mix(in srgb, var(--foreground) 11%, transparent);
+  color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", var(--font-sans, sans-serif);
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  letter-spacing: -0.005em;
+}
+.todo-root [hidden],
+.todo-card [hidden] {
+  display: none;
+}
+.todo-root svg,
+.todo-line svg,
+.todo-card svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+.todo-root button:not(:disabled),
+.todo-card button:not(:disabled),
+.todo-away button {
+  cursor: pointer;
+}
+.todo-root button:focus-visible,
+.todo-line:focus-visible,
+.todo-card button:focus-visible,
+.todo-away button:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--primary) 70%, transparent);
+  outline-offset: 1px;
+}
+.todo-link {
+  border-radius: 0.375rem;
+  color: var(--primary);
+  font-weight: 500;
+}
+.todo-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ---- The sheet of glass */
+
+.todo-float {
+  position: fixed;
+  /* Over the app, under its dialogs and menus. */
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  width: 18.5rem;
+  overflow: hidden;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--popover, var(--card)) 66%, transparent);
+  -webkit-backdrop-filter: blur(30px) saturate(1.8);
+  backdrop-filter: blur(30px) saturate(1.8);
+  /* A dark rim outside and light along the top edge, as glass has. */
+  box-shadow:
+    inset 0 0 0 0.5px color-mix(in srgb, #fff 22%, transparent),
+    inset 0 1px 0.5px color-mix(in srgb, #fff 24%, transparent),
+    0 0 0 0.5px rgb(0 0 0 / 0.22),
+    0 2px 6px rgb(0 0 0 / 0.08),
+    0 18px 48px rgb(0 0 0 / 0.24);
+  -webkit-app-region: no-drag;
+}
+/* On black, glass is only there when it is a little lighter. */
+:root.dark .todo-float {
+  background: color-mix(in srgb, color-mix(in srgb, var(--popover, var(--card)) 90%, #fff) 58%, transparent);
+}
+.todo-float[data-shape="line"] {
+  width: max-content;
+  max-width: 16.5rem;
+  border-radius: 20px;
+}
+.todo-float[data-carried] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.todo-float .todo-root {
+  flex: none;
+  width: 18.5rem;
+  max-height: min(31rem, var(--todo-room, 31rem));
+}
+.todo-float .todo-head {
+  cursor: grab;
+  touch-action: none;
+}
+.todo-float[data-carried] .todo-head,
+.todo-float[data-carried] .todo-line {
+  cursor: grabbing;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .todo-float,
+  :root.dark .todo-float {
+    background: linear-gradient(var(--popover, var(--card)), var(--popover, var(--card))) var(--background);
+  }
+}
+
+/* As small as one line */
+.todo-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 2.25rem;
+  padding: 0 0.875rem 0 0.625rem;
+  border-radius: inherit;
+  cursor: grab;
+  touch-action: none;
+  -webkit-app-region: no-drag;
+}
+.todo-line-next {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.todo-line-more {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.todo-line-more:empty {
+  display: none;
+}
+
+/* A ring that closes as the day goes on */
+.todo-ring {
+  flex: none;
+  color: var(--primary);
+}
+.todo-ring svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.todo-ring circle {
+  stroke: color-mix(in srgb, var(--foreground) 15%, transparent);
+}
+.todo-ring .todo-ring-part {
+  stroke: currentColor;
+  stroke-dasharray: var(--todo-part, 0) 100;
+  opacity: 0;
+  transition:
+    stroke-dasharray 0.6s cubic-bezier(0.3, 0.9, 0.3, 1),
+    stroke 0.4s;
+}
+.todo-ring[data-some] .todo-ring-part {
+  opacity: 1;
+}
+.todo-ring path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.todo-ring[data-full] {
+  color: var(--success);
+}
+.todo-ring[data-full] path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition: stroke-dashoffset 0.35s 0.35s ease-out;
+}
+
+/* ---- The list */
+
+.todo-root {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.todo-head,
+.todo-scroll > * {
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+.todo-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.875rem 0.75rem 0.5rem 0.875rem;
+}
+.todo-head .todo-ring svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.todo-title {
+  flex: 1;
+  min-width: 0;
+}
+.todo-title h2 {
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.1875rem;
+  letter-spacing: -0.015em;
+}
+.todo-title p {
+  display: flex;
+  gap: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.todo-filter {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  border-radius: 0.25rem;
+}
+.todo-filter:hover {
+  color: var(--foreground);
+}
+.todo-root .todo-filter svg {
+  width: 0.6875rem;
+  height: 0.6875rem;
+}
+.todo-buttons {
+  display: flex;
+  gap: 0.25rem;
+}
+.todo-buttons button,
+.todo-tools button {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  color: var(--muted-foreground);
+  transition:
+    background-color 0.15s,
+    opacity 0.15s;
+}
+.todo-buttons button:hover,
+.todo-tools button:hover {
+  background: var(--todo-soft);
+  color: var(--foreground);
+}
+/* The glass only shows its buttons to who comes near. */
+@media (hover: hover) {
+  .todo-float:not(:hover, :focus-within) .todo-buttons button {
+    opacity: 0;
+  }
+}
+
+.todo-scroll {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--foreground) 22%, transparent) transparent;
+}
+/* Not as padding: the field for the next task has to reach the edge. */
+.todo-scroll::after {
+  content: "";
+  display: block;
+  height: 0.625rem;
+}
+.todo-list {
+  list-style: none;
+}
+.todo-row,
+.todo-form {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  padding: 0 0.75rem 0 0.625rem;
+}
+.todo-row {
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* A hairline that starts where the words do */
+.todo-row::after {
+  content: "";
+  position: absolute;
+  right: 1rem;
+  bottom: 0;
+  left: 2.75rem;
+  height: 0.5px;
+  background: var(--todo-hair);
+  transition: background-color 0.15s;
+}
+.todo-list[aria-label="Done"] .todo-row:last-child::after {
+  display: none;
+}
+.todo-row:has(.todo-edit)::after {
+  height: 1px;
+  background: var(--primary);
+}
+[data-dragging] .todo-row {
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+[data-dragging] .todo-row::after {
+  background: transparent;
+}
+[data-dragging] .todo-row[data-dragged] {
+  z-index: 1;
+  transition: none;
+}
+[data-dragged]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0.375rem;
+  z-index: -1;
+  border-radius: 10px;
+  /* Some themes have a surface one can see through. */
+  background: linear-gradient(var(--popover, var(--card)), var(--popover, var(--card))) var(--background);
+  box-shadow:
+    0 0 0 0.5px var(--todo-hair),
+    0 6px 20px rgb(0 0 0 / 0.28);
+}
+:root.dark [data-dragged]::before {
+  background: linear-gradient(rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.13)) var(--background);
+}
+[data-dragging] .todo-row * {
+  cursor: grabbing !important;
+}
+[data-settling] .todo-row {
+  transition: none !important;
+}
+
+/* The round box */
+.todo-tick,
+.todo-plus {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2.125rem;
+  border-radius: 50%;
+}
+.todo-tick::before,
+.todo-plus::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 1.0625rem;
+  height: 1.0625rem;
+  border: 1.25px solid color-mix(in srgb, var(--foreground) 34%, transparent);
+  border-radius: 50%;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    scale 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.todo-tick:not(:disabled):hover::before,
+.todo-plus:not(:disabled):hover::before {
+  border-color: var(--primary);
+}
+.todo-tick:not(:disabled):active::before {
+  scale: 0.82;
+}
+.todo-card .todo-tick svg,
+.todo-root .todo-tick svg {
+  z-index: 1;
+  grid-area: 1 / 1;
+  width: 0.8125rem;
+  height: 0.8125rem;
+  color: var(--primary-foreground);
+}
+.todo-tick path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  /* The round end of a line without length is still a dot. */
+  opacity: 0;
+}
+.todo-tick[aria-checked="true"]::before {
+  border-color: transparent;
+  background: linear-gradient(color-mix(in srgb, var(--primary) 84%, #fff), var(--primary)) border-box;
+}
+.todo-tick[aria-checked="true"] path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition: stroke-dashoffset 0.28s 0.06s ease-out;
+}
+/* A ring that runs out when you tick it yourself */
+.todo-tick::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.0625rem;
+  height: 1.0625rem;
+  margin: -0.53125rem;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 0 0 1.5px var(--primary);
+}
+.todo-tick[aria-checked="true"]:focus::after {
+  animation: todo-ring 0.5s ease-out;
+}
+@keyframes todo-ring {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+.todo-text {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.125rem;
+  border-radius: 0.25rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.todo-root .todo-text {
+  cursor: default;
+}
+.todo-root .todo-edit {
+  display: block;
+  overflow: hidden;
+  outline: none;
+  resize: none;
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+}
+/* The line goes through the words one after another, also over two lines. */
+.todo-text > span,
+.todo-card-text > span {
+  background: linear-gradient(currentColor, currentColor) 0 56% / 0 1px no-repeat;
+  transition:
+    background-size 0.35s ease-out,
+    color 0.35s;
+}
+[data-done] > .todo-text > span,
+[data-done] > .todo-card-text > span {
+  background-size: 100% 1px;
+  color: var(--muted-foreground);
+}
+.todo-when {
+  flex: none;
+  padding: 0.5rem 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+}
+.todo-when:empty {
+  display: none;
+}
+.todo-tools {
+  display: flex;
+  flex: none;
+  padding-top: 0.3125rem;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.todo-row:hover .todo-tools,
+.todo-row:focus-within .todo-tools {
+  opacity: 1;
+}
+[data-dragging] .todo-tools {
+  opacity: 0 !important;
+}
+@media (hover: none) {
+  .todo-tools {
+    opacity: 0.6;
+  }
+}
+
+/* The next task: a line like the others. In a long list it stays in sight, and tasks go by under it. */
+.todo-form {
+  position: sticky;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  cursor: text;
+}
+.todo-scroll[data-long] .todo-form {
+  background: color-mix(in srgb, var(--popover, var(--card)) 88%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.todo-form > span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2.125rem;
+  color: var(--muted-foreground);
+  transition: color 0.15s;
+}
+.todo-form:focus-within > span {
+  color: var(--primary);
+}
+.todo-field {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  max-height: 8rem;
+  padding: 0.5rem 0.125rem;
+  outline: none;
+  resize: none;
+  background: transparent;
+}
+.todo-field::placeholder {
+  color: var(--muted-foreground);
+}
+
+/* Finished ones */
+.todo-done-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem 0 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+.todo-fold,
+.todo-clear {
+  display: flex;
+  align-items: center;
+  min-height: 1.5rem;
+  padding-inline: 0.375rem;
+  border-radius: 0.375rem;
+}
+.todo-fold {
+  gap: 0.5rem;
+}
+.todo-root .todo-fold svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  transition: rotate 0.2s;
+}
+.todo-fold[aria-expanded="true"] svg {
+  rotate: 90deg;
+}
+.todo-fold span {
+  margin-left: -0.125rem;
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+.todo-fold:hover,
+.todo-clear:hover {
+  color: var(--foreground);
+}
+.todo-clear {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.todo-root:hover .todo-clear,
+.todo-clear:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .todo-clear {
+    opacity: 1;
+  }
+}
+
+.todo-empty {
+  padding: 0.5rem 1rem 0.5rem 2.75rem;
+  color: var(--muted-foreground);
+}
+.todo-empty p {
+  margin-bottom: 0.5rem;
+}
+.todo-away {
+  margin: auto;
+  padding: 1.5rem;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+.todo-away p {
+  margin-bottom: 0.375rem;
+}
+
+/* What just happened, with a way back */
+.todo-note {
+  position: absolute;
+  bottom: 0.625rem;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: max-content;
+  max-width: calc(100% - 1.25rem);
+  height: 2rem;
+  padding-inline: 0.875rem;
+  border-radius: 1rem;
+  background: var(--foreground);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+  color: var(--background);
+  font-size: 0.75rem;
+  opacity: 0;
+  translate: -50% 0.5rem;
+  visibility: hidden;
+  transition:
+    opacity 0.18s,
+    translate 0.25s cubic-bezier(0.3, 1.3, 0.4, 1),
+    visibility 0.18s;
+}
+.todo-note[data-shown] {
+  opacity: 1;
+  translate: -50% 0;
+  visibility: visible;
+}
+.todo-scroll[data-long] ~ .todo-note {
+  bottom: 2.625rem;
+}
+.todo-note span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.todo-note button {
+  flex: none;
+  font-weight: 650;
+}
+.todo-note button:hover {
+  opacity: 0.75;
+}
+.todo-spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.todo-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 46;
+  overflow: hidden;
+  pointer-events: none;
+}
+.todo-sky i {
+  position: absolute;
+  width: 5px;
+  height: 8px;
+  margin: -4px;
+  border-radius: 1.5px;
+}
+
+/* ---- A checklist in the chat */
+
+.todo-card {
+  max-width: 30rem;
+  margin-block: 0.75rem;
+  padding-bottom: 0.375rem;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--foreground) 4%, transparent);
+  box-shadow: inset 0 0 0 0.5px var(--todo-hair);
+}
+.todo-card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.75rem 0.25rem 1rem;
+}
+.todo-card-title {
+  min-width: 0;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+.todo-card-action {
+  flex: none;
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.75rem;
+  font-weight: 550;
+  line-height: 1rem;
+}
+.todo-card-action:hover {
+  filter: brightness(1.08);
+}
+.todo-card-action[data-quiet] {
+  background: var(--todo-soft);
+  color: var(--foreground);
+}
+.todo-card .todo-card-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.todo-card .todo-card-list li {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0 1rem 0 0.625rem;
+}
+.todo-card-list li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 1rem;
+  bottom: 0;
+  left: 2.75rem;
+  height: 0.5px;
+  background: var(--todo-hair);
+}
+.todo-card-text {
+  min-width: 0;
+  padding: 0.5rem 0.125rem;
+  overflow-wrap: anywhere;
+}
+.todo-plus::before {
+  border-style: dashed;
+}
+.todo-card .todo-plus svg {
+  z-index: 1;
+  grid-area: 1 / 1;
+  width: 0.6875rem;
+  height: 0.6875rem;
+  color: var(--muted-foreground);
+}
+.todo-card .todo-plus:not(:disabled):hover svg {
+  color: var(--primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .todo-float *,
+  .todo-float *::before,
+  .todo-float *::after,
+  .todo-root *,
+  .todo-root *::before,
+  .todo-root *::after,
+  .todo-card *,
+  .todo-card *::before,
+  .todo-card *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

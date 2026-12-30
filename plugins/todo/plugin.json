@@ -1,0 +1,70 @@
+{
+  "id": "todo",
+  "name": "To-do",
+  "description": "A to-do list on a small sheet of glass over your chats, and still there tomorrow. Type a task or let the agent write the list, drag to sort, and send a task to the chat with one click.",
+  "agents": "The user's to-do list. When they ask for a to-do list, or a chat ends in steps they have to do themselves, write a code block like this: ```todo\\n# Before launch\\n- [ ] Book the domain\\n- [ ] Ask Sam for the logo\\n``` One task per line, short. They add them to their list with one click. When a task of the list is finished, write `- [x] Book the domain` in its exact words: they tick it off there. To see the list, read `.freefall/plugin-data/todo.json` in their home folder: in `tasks`, `done` is null for what is open. Never write in that file.",
+  "version": "1.1.0",
+  "main": "main.js",
+  "style": "style.css",
+  "shows": {
+    "panels": [
+      {
+        "id": "list",
+        "title": "To-do",
+        "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3 6.5 2 2L8.5 5M3 16.5l2 2 3.5-3.5M13 7h8M13 17h8\"/></svg>"
+      }
+    ],
+    "commands": [
+      {
+        "id": "add",
+        "title": "Add a to-do",
+        "search": [
+          "task",
+          "list",
+          "todo",
+          "remember",
+          "open"
+        ]
+      },
+      {
+        "id": "float",
+        "title": "Show or hide the floating to-do list",
+        "search": [
+          "task",
+          "list",
+          "todo",
+          "widget",
+          "window"
+        ]
+      }
+    ],
+    "chatBlocks": [
+      "todo"
+    ]
+  },
+  "settings": [
+    {
+      "key": "place",
+      "label": "New tasks go",
+      "type": "choice",
+      "default": "bottom",
+      "options": [
+        {
+          "value": "bottom",
+          "label": "At the bottom"
+        },
+        {
+          "value": "top",
+          "label": "At the top"
+        }
+      ]
+    },
+    {
+      "key": "confetti",
+      "label": "Confetti when everything is done",
+      "type": "switch",
+      "default": true
+    }
+  ],
+  "startup": true
+}
