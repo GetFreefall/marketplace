@@ -1,0 +1,280 @@
+/* The point of .gary is the ground between Gary's feet; everything hangs from there. */
+.gary {
+  position: fixed;
+  top: 0;
+  left: 0;
+  /* Over the app, under its dialogs and menus. */
+  z-index: 44;
+  width: 0;
+  height: 0;
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  -webkit-app-region: no-drag;
+}
+.gary [hidden] {
+  display: none;
+}
+.gary-picture {
+  display: block;
+  width: 56px;
+  height: 68px;
+  image-rendering: pixelated;
+}
+.gary .gary-picture {
+  position: absolute;
+  bottom: calc(var(--gary-ground) - var(--gary-high));
+  left: calc(var(--gary-wide) / -2);
+  transform-origin: 50% calc(var(--gary-ground));
+}
+/* In the air Gary turns around the middle, not around the feet. */
+.gary:is([data-mode="held"], [data-mode="air"]) .gary-picture {
+  transform-origin: 50% calc(var(--gary-ground) - 22px);
+}
+.gary[data-mode="held"] .gary-picture {
+  transform-origin: 50% calc(var(--gary-ground) - var(--gary-head));
+}
+.gary-body {
+  position: absolute;
+  bottom: 0;
+  left: -22px;
+  width: 44px;
+  height: var(--gary-head);
+  border-radius: 14px;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+.gary-body .gary-picture {
+  left: calc(22px - var(--gary-wide) / 2);
+  pointer-events: none;
+}
+.gary-body:focus-visible {
+  box-shadow: 0 0 0 2px var(--primary);
+}
+:root[data-gary-held],
+:root[data-gary-held] * {
+  cursor: grabbing !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* What Gary says */
+.gary-bubble,
+.gary-tools {
+  position: absolute;
+  bottom: calc(var(--gary-head) + 14px);
+  left: 0;
+  translate: calc(-50% + var(--gary-over, 0px)) 0;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(var(--popover, var(--card)), var(--popover, var(--card))) var(--background);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+  transform-origin: 50% 100%;
+}
+.gary-bubble {
+  max-width: 19rem;
+  gap: 0.625rem;
+  padding: 0.375rem 0.75rem;
+  font-weight: 500;
+}
+.gary-bubble::after {
+  position: absolute;
+  bottom: -5px;
+  left: calc(50% - var(--gary-over, 0px) - 4px);
+  width: 8px;
+  height: 8px;
+  border: solid var(--border);
+  border-width: 0 1px 1px 0;
+  background: inherit;
+  content: "";
+  rotate: 45deg;
+}
+.gary-bubble button {
+  flex: none;
+  margin: -0.0625rem -0.375rem -0.0625rem 0;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  cursor: pointer;
+}
+.gary-tools {
+  gap: 0.125rem;
+  padding: 0.1875rem;
+}
+.gary-tools button {
+  display: grid;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.75rem;
+  border-radius: 8px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.gary-tools button:hover {
+  background: color-mix(in srgb, var(--foreground) 9%, transparent);
+  color: var(--foreground);
+}
+.gary-tools svg {
+  width: 1rem;
+  height: 1rem;
+}
+.gary :is(.gary-tools, .gary-bubble) button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+.gary-facts {
+  padding: 0 0.625rem 0 0.375rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.gary-news {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* A sign that stays while a chat has a question, and letters while Gary sleeps */
+.gary[data-sign]::before,
+.gary[data-mode="sleep"]::before,
+.gary[data-mode="sleep"]::after {
+  position: absolute;
+  bottom: calc(var(--gary-head) + 2px);
+  left: 12px;
+  color: var(--foreground);
+  font: 700 13px/1 ui-monospace, Menlo, Consolas, monospace;
+  pointer-events: none;
+}
+.gary[data-sign]::before {
+  left: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  background: var(--warning, #ffc93a);
+  color: #1e1e2e;
+  content: "!";
+  line-height: 18px;
+  text-align: center;
+}
+.gary[data-sign]:has(.gary-bubble:not([hidden]))::before,
+.gary[data-sign]:has(.gary-tools:not([hidden]))::before {
+  display: none;
+}
+.gary[data-mode="sleep"]::before,
+.gary[data-mode="sleep"]::after {
+  content: "z";
+  opacity: 0.7;
+}
+.gary[data-mode="sleep"]::after {
+  bottom: calc(var(--gary-head) + 13px);
+  left: 21px;
+  font-size: 10px;
+}
+
+/* Things that fly, and the cookie */
+.gary-bit,
+.gary-heart {
+  position: fixed;
+  z-index: 44;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  pointer-events: none;
+}
+.gary-crumb {
+  width: 3px;
+  height: 3px;
+  background: #a86a32;
+}
+.gary-heart,
+.gary-cookie {
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+}
+.gary-heart {
+  z-index: 43;
+  width: 14px;
+  height: 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath fill='%23f0528a' d='M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z'/%3E%3Cpath fill='%23ffb3cf' d='M1 1h1v1H1z'/%3E%3C/svg%3E");
+}
+.gary-cookie {
+  position: fixed;
+  top: -20px;
+  left: -10px;
+  z-index: 44;
+  width: 20px;
+  height: 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Cpath fill='%23b9793c' d='M3 0h4v1h2v2h1v4H9v2H7v1H3V9H1V7H0V3h1V1h2z'/%3E%3Cpath fill='%23dca263' d='M3 1h4v1h1v2h1v2H8v1H7v1H3V7H2V6H1V3h1V2h1z'/%3E%3Cpath fill='%235a3418' d='M3 2h1v2H3zM6 3h2v1H6zM2 5h1v1H2zM5 5h1v2H5zM7 6h1v1H7zM4 8h1v1H4z'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.gary-cookie[data-bites="1"] {
+  clip-path: inset(25% 0 0 0);
+}
+.gary-cookie[data-bites="2"] {
+  clip-path: inset(50% 0 0 0);
+}
+.gary-cookie[data-bites="3"] {
+  clip-path: inset(75% 0 0 0);
+}
+
+/* In the chat */
+.gary-says {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.25rem;
+  margin: 0.25rem 0;
+}
+.gary-says .gary-picture {
+  flex: none;
+  margin-bottom: -2px;
+}
+.gary-says p {
+  position: relative;
+  max-width: 28rem;
+  margin: 0 0 1.25rem 0.375rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 14px 14px 14px 4px;
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+  color: var(--foreground);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gary[data-mode="sleep"]::before,
+  .gary[data-mode="sleep"]::after {
+    animation: gary-snore 2.6s ease-in-out infinite;
+  }
+  .gary[data-mode="sleep"]::after {
+    animation-delay: 0.9s;
+  }
+  .gary[data-mode="sleep"] .gary-picture {
+    animation: gary-breathe 2.6s ease-in-out infinite;
+  }
+}
+@keyframes gary-snore {
+  0% {
+    opacity: 0;
+    translate: -3px 5px;
+  }
+  45% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    translate: 5px -9px;
+  }
+}
+@keyframes gary-breathe {
+  50% {
+    transform: scale(1.04, 0.95);
+  }
+}

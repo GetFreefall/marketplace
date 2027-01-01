@@ -1,0 +1,38 @@
+{
+  "id": "gary",
+  "name": "Gary",
+  "description": "A small pet that lives on your message box. Gary works when your agents work, cheers when they finish and tells you when one has a question. Pick Gary up, throw Gary, or hand out a cookie.",
+  "agents": "The user has a small pet, Gary, that lives on their message box. When you finished something big, or something funny happened, you may end your answer with one line in Gary's voice: dry, tired, a little proud, at most 12 words. Write it as a code block like this: ```gary\\nI moved 40 files. I need a nap.\\n``` At most one in a chat of normal length, never when something failed, is serious or still has to be decided, and never put information in it that the user needs.",
+  "version": "1.0.0",
+  "main": "main.js",
+  "style": "style.css",
+  "startup": true,
+  "shows": {
+    "commands": [
+      { "id": "home", "title": "Call Gary, or send Gary home", "search": ["pet", "gary", "hide", "show"] },
+      { "id": "cookie", "title": "Give Gary a cookie", "search": ["pet", "gary", "feed", "food"] }
+    ],
+    "chatBlocks": ["gary"]
+  },
+  "settings": [
+    { "key": "name", "label": "Name", "type": "text", "default": "Gary" },
+    {
+      "key": "shape",
+      "label": "Looks like",
+      "type": "choice",
+      "default": "planet",
+      "options": [
+        { "value": "planet", "label": "A planet" },
+        { "value": "moon", "label": "A moon" },
+        { "value": "rover", "label": "A rover" },
+        { "value": "alien", "label": "An alien" },
+        { "value": "star", "label": "A star" },
+        { "value": "saucer", "label": "A saucer" }
+      ]
+    },
+    { "key": "color", "label": "Color", "type": "color", "default": "#22b3c4" },
+    { "key": "agents", "label": "Reacts to your agents", "type": "switch", "default": true },
+    { "key": "walks", "label": "Walks around", "type": "switch", "default": true },
+    { "key": "talks", "label": "Says things", "type": "switch", "default": true }
+  ]
+}
