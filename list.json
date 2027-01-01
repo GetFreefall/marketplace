@@ -20,6 +20,24 @@
    }
   },
   {
+   "id": "gary",
+   "name": "Gary",
+   "description": "A small pet that lives on your message box. Gary works when your agents work, cheers when they finish and tells you when one has a question. Pick Gary up, throw Gary, or hand out a cookie.",
+   "version": "1.0.0",
+   "maker": "Cwackz",
+   "updated": "2027-01-01",
+   "file": "gary-1.0.0.zip",
+   "bytes": 19482,
+   "sha256": "7a9940706ad5b6795549c2147e02a6b73b2eaddfa9d55af5172ff39b68fc571f",
+   "picture": "gary-1.0.0.png",
+   "can": {
+    "program": false,
+    "agents": true,
+    "internet": false,
+    "addresses": []
+   }
+  },
+  {
    "id": "notes",
    "name": "Notes",
    "description": "A notepad beside every chat. It saves by itself, and one click puts your note in the message.",
